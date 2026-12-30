@@ -17,7 +17,7 @@ public class PartialCode extends DefaultCode {
     super(tc, df, mustache, variable, type);
 
     // Use the  name of the parent to get the name of the partial
-    String file = tc.file();
+    String file = tc.file().replace('\\', '/');
     int dotindex = file.lastIndexOf(".");
     extension = dotindex == -1 ? "" : file.substring(dotindex);
     int slashindex = file.lastIndexOf("/");
