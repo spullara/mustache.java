@@ -52,6 +52,16 @@ public class ExtensionTest {
   }
 
   @Test
+  public void testPartialRelativeToTemplateWithBackslash() {
+    MustacheFactory factory = new DefaultMustacheFactory(name ->
+        "pages/item.mustache".equals(name) ? new StringReader("sibling") : null);
+    Mustache template = factory.compile(new StringReader("{{>item}}"), "pages\\main.mustache");
+    StringWriter output = new StringWriter();
+    template.execute(output, new Object());
+    assertEquals("sibling", output.toString());
+  }
+
+  @Test
   public void testFollow() throws MustacheException, IOException, ExecutionException, InterruptedException {
     MustacheFactory c = new DefaultMustacheFactory(root);
     Mustache m = c.compile("follownomenu.html");
