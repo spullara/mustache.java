@@ -17,6 +17,27 @@ public class ExtensionTest {
   private static File root;
 
   @Test
+  public void testPartialRelativeToWindowsParent() {
+    assertPartialPath("views\\nested\\page.html", "views/nested/item.html");
+  }
+
+  @Test
+  public void testExtensionlessParentInDottedDirectory() {
+    assertPartialPath("views.v2/nested\\page", "views.v2/nested/item");
+  }
+
+  private void assertPartialPath(String parent, String expected) {
+    MustacheFactory factory = new DefaultMustacheFactory(name -> {
+      assertEquals(expected, name);
+      return new StringReader("found");
+    });
+    Mustache template = factory.compile(new StringReader("{{>item}}"), parent);
+    StringWriter writer = new StringWriter();
+    template.execute(writer, new Object());
+    assertEquals("found", writer.toString());
+  }
+
+  @Test
   public void testSub() throws MustacheException, IOException, ExecutionException, InterruptedException {
     MustacheFactory c = new DefaultMustacheFactory(root);
     Mustache m = c.compile("sub.html");

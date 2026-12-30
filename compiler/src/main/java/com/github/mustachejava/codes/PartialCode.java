@@ -16,11 +16,11 @@ public class PartialCode extends DefaultCode {
   protected PartialCode(TemplateContext tc, DefaultMustacheFactory df, Mustache mustache, String type, String variable) {
     super(tc, df, mustache, variable, type);
 
-    // Use the  name of the parent to get the name of the partial
-    String file = tc.file();
-    int dotindex = file.lastIndexOf(".");
-    extension = dotindex == -1 ? "" : file.substring(dotindex);
-    int slashindex = file.lastIndexOf("/");
+    // The parent name can come from a caller-supplied Windows path.
+    String file = tc.file().replace('\\', '/');
+    int slashindex = file.lastIndexOf('/');
+    int dotindex = file.lastIndexOf('.');
+    extension = dotindex > slashindex ? file.substring(dotindex) : "";
     dir = file.substring(0, slashindex + 1);
     recrusionLimit = df.getRecursionLimit();
   }

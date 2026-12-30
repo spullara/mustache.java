@@ -248,6 +248,10 @@ An alternative approach for providing variables would be to use a Map object, li
   }
 ```
 
+When compiling a reader, the template name determines where relative partials
+are resolved. For example, with the Java string `"views\\page.html"` as the
+name, `{{>item}}` resolves to `views/item.html`, just as it does with
+`"views/page.html"`.
 
 ## License
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fspullara%2Fmustache.java.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2Fspullara%2Fmustache.java?ref=badge_large)
